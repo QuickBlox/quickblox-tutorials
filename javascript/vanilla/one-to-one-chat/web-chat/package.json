@@ -1,0 +1,12 @@
+{
+  "name": "quickblox-web-chat-part-01-ui",
+  "version": "1.0.0",
+  "description": "Tutorial series Part 1 — private chat, UI version: the console-version SDK calls wrapped in a login screen and chat UI",
+  "private": true,
+  "scripts": {
+    "start": "serve -l 3001 --no-clipboard ."
+  },
+  "devDependencies": {
+    "serve": "14.2.4"
+  }
+}

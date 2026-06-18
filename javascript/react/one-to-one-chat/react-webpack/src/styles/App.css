@@ -1,0 +1,284 @@
+/*
+   Private 1:1 chat in React — styles
+   Boilerplate only. The tutorial does not walk through this file.
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e1e4e8;
+  --text: #1b1f24;
+  --muted: #6a737d;
+  --accent: #3578e5;
+  --accent-text: #ffffff;
+  --own-bubble: #3578e5;
+  --own-text: #ffffff;
+  --their-bubble: #e9ebee;
+  --their-text: #1b1f24;
+  --error: #d23f31;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Screens */
+
+.screen {
+  height: 100vh;
+}
+
+/* Login screen */
+
+.screen--login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.card h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.muted.small {
+  font-size: 12px;
+}
+
+.muted.warn {
+  margin-top: 6px;
+}
+
+.screen--login form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input[type='text'],
+input[type='password'] {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.btn-primary {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  padding: 0;
+}
+
+.error {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+/* App Credentials disclosure block */
+
+.app-creds {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.app-creds summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.app-creds label {
+  margin-top: 10px;
+}
+
+.remember-creds {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Chat screen */
+
+.screen--chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__title {
+  font-weight: 600;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Single-pane layout — 1:1 chat is one conversation column. */
+
+.layout {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.conversation {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conversation--empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.conversation__placeholder {
+  color: var(--muted);
+}
+
+.conversation__header {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.message-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--their-bubble);
+  color: var(--their-text);
+  align-self: flex-start;
+  word-wrap: break-word;
+}
+
+.message--own {
+  background: var(--own-bubble);
+  color: var(--own-text);
+  align-self: flex-end;
+}
+
+.message__meta {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.message-form {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.message-form input {
+  flex: 1 1 auto;
+}

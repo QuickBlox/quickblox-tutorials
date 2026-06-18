@@ -1,0 +1,25 @@
+{
+  "name": "quickblox-web-chat-react-vite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QuickBlox private 1:1 web chat tutorial — React 19 + TypeScript 5.7 + Vite 6",
+  "dependencies": {
+    "quickblox": "2.23.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.19",
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.7.3",
+    "vite": "6.0.7"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
